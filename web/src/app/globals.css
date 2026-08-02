@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+/* ═══════════════════════════════════════════════════════
+   Design tokens — Kshitij Maheshwari portfolio
+   Bright, editorial, "digital scrapbook × data lab × cricket
+   broadcast" palette per the design philosophy doc (§5-6).
+   Keep this list short: fewer tokens makes "never let every
+   accent compete in one viewport" enforceable by inspection.
+   ═══════════════════════════════════════════════════════ */
+
+@theme {
+  /* Base */
+  --color-paper: #faf6ef; /* warm off-white canvas, not pure white */
+  --color-ink: #17181c; /* near-black charcoal, primary text/editorial contrast */
+  --color-ink-muted: #55534c; /* warm gray-brown for body copy / secondary text */
+
+  /* Accents — never let all of these compete in one viewport */
+  --color-data: #2952ff; /* electric blue — data/technology accent */
+  --color-pitch: #2e6e49; /* restrained grass/scoreboard green — cricket accent */
+  --color-energy: #f5b700; /* warm marigold-yellow — used sparingly for highlights */
+
+  /* Secondary surfaces */
+  --color-sky: #e7eefc; /* soft sky blue */
+  --color-cream: #f3ecdc; /* muted cream */
+  --color-mist: #edebe4; /* pale warm gray, card/panel surfaces */
+
+  /* Fonts */
+  --font-display: var(--font-space-grotesk), "Space Grotesk", sans-serif;
+  --font-body: var(--font-geist), "Geist", sans-serif;
+  --font-mono: var(--font-jetbrains-mono), "JetBrains Mono", monospace;
+}
+
+body {
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+}
+
+@keyframes marquee {
+  0% {
+    transform: translateX(0);
+  }
+  100% {
+    transform: translateX(-50%);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.cursor-blink::after {
+  content: "_";
+  animation: blink 1s step-start infinite;
+}
+
+/* Respect prefers-reduced-motion for anything not driven by Framer Motion's
+   MotionConfig (raw CSS animations, marquee, etc). */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
