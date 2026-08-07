@@ -61,10 +61,15 @@ export function Nav() {
       >
         <Link
           href="#hero"
-          className="font-display text-lg font-bold tracking-tight text-ink"
+          className="group flex items-center gap-1.5 font-display text-lg font-bold tracking-tight text-ink"
           aria-label="Back to top"
         >
-          K.
+          K
+          {/* The full stop is a cricket ball that spins up when you go for it. */}
+          <span
+            aria-hidden="true"
+            className="mt-2 h-2 w-2 rounded-full bg-ball transition-transform duration-300 group-hover:scale-150"
+          />
         </Link>
 
         <ul className="hidden items-center gap-6 font-mono text-xs tracking-widest uppercase md:flex">

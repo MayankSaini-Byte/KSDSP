@@ -3,12 +3,13 @@ import { InteractiveTag } from "@/components/primitives/InteractiveTag";
 import { Reveal } from "@/components/primitives/Reveal";
 import { SectionLabel } from "@/components/primitives/SectionLabel";
 import { skills } from "@/content/skills";
+import { cn } from "@/lib/cn";
 import type { SkillBucket } from "@/types/content";
 
-const BUCKETS: { key: SkillBucket; title: string }[] = [
-  { key: "comfortable", title: "I use these comfortably" },
-  { key: "built-with", title: "I've built with these" },
-  { key: "exploring", title: "Currently exploring" },
+const BUCKETS: { key: SkillBucket; title: string; dot: string }[] = [
+  { key: "comfortable", title: "I use these comfortably", dot: "bg-pitch" },
+  { key: "built-with", title: "I've built with these", dot: "bg-data" },
+  { key: "exploring", title: "Currently exploring", dot: "bg-energy" },
 ];
 
 export function ThingsIKnow() {
@@ -27,7 +28,8 @@ export function ThingsIKnow() {
           const items = skills.filter((s) => s.bucket === bucket.key);
           return (
             <Reveal key={bucket.key} delay={i * 0.08}>
-              <h3 className="mb-6 font-mono text-xs tracking-widest text-ink-muted uppercase">
+              <h3 className="mb-6 flex items-center gap-2 font-mono text-xs tracking-widest text-ink-muted uppercase">
+                <span className={cn("h-2 w-2 shrink-0 rounded-full", bucket.dot)} />
                 {bucket.title}
               </h3>
               {items.length > 0 ? (

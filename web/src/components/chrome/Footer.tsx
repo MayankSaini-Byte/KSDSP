@@ -12,7 +12,7 @@ export function Footer() {
           [ Let&apos;s talk data. Or cricket. Preferably both. ]
         </p>
         <h2 className="mb-6 font-display text-5xl leading-[0.95] font-bold tracking-tight uppercase md:text-7xl">
-          Still curious?
+          Still <span className="text-energy">curious?</span>
         </h2>
         <p className="mb-12 max-w-xl font-body text-lg text-paper/70">
           If you&apos;re working on something involving data, ML, education, or sports, I&apos;d
@@ -22,7 +22,7 @@ export function Footer() {
         <div className="flex flex-wrap gap-4 font-mono text-sm tracking-widest uppercase">
           <MagneticLink
             href={`mailto:${site.email}`}
-            className="rounded-full border border-paper/20 px-6 py-3 transition-colors hover:border-data hover:bg-data"
+            className="rounded-full border border-paper/20 px-6 py-3 transition-colors hover:border-energy hover:bg-energy hover:text-ink"
           >
             Email
           </MagneticLink>
@@ -36,7 +36,7 @@ export function Footer() {
           <MagneticLink
             href={site.github}
             external
-            className="rounded-full border border-paper/20 px-6 py-3 transition-colors hover:border-data hover:bg-data"
+            className="rounded-full border border-paper/20 px-6 py-3 transition-colors hover:border-ball hover:bg-ball"
           >
             GitHub
           </MagneticLink>

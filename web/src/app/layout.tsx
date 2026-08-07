@@ -6,6 +6,8 @@ import { Footer } from "@/components/chrome/Footer";
 import { IntroSequence } from "@/components/chrome/IntroSequence";
 import { ConsoleEasterEgg } from "@/components/chrome/ConsoleEasterEgg";
 import { CricketEasterEgg } from "@/components/chrome/CricketEasterEgg";
+import { CricketBallCursor } from "@/components/chrome/CricketBallCursor";
+import { ScoreboardProgress } from "@/components/chrome/ScoreboardProgress";
 import { site } from "@/content/site";
 import "./globals.css";
 
@@ -47,6 +49,8 @@ export default function RootLayout({
           {children}
           <Footer />
           <CricketEasterEgg />
+          <ScoreboardProgress />
+          <CricketBallCursor />
         </MotionProvider>
       </body>
     </html>
