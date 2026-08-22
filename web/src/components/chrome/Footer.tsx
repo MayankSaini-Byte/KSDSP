@@ -42,9 +42,17 @@ export function Footer() {
           </MagneticLink>
         </div>
 
-        <div className="mt-20 flex flex-col gap-2 border-t border-paper/10 pt-8 font-mono text-[11px] tracking-widest text-paper/60 uppercase md:flex-row md:items-center md:justify-between">
-          <span>{site.name}</span>
-          <span>Built with code, curiosity, and probably a cricket match playing somewhere in the background.</span>
+        <div className="mt-20 border-t border-paper/10 pt-8 font-mono text-[11px] tracking-widest text-paper/60 uppercase">
+          <div className="flex flex-col gap-2 md:flex-row md:items-center md:justify-between">
+            <span>{site.name}</span>
+            <span className="max-w-xl">
+              Built with Next.js, caffeine, Stack Overflow tabs I definitely closed, and an
+              unreasonable amount of cricket in the background.
+            </span>
+          </div>
+          <p className="mt-6 text-paper/40">
+            No models were overfit during the making of this portfolio.
+          </p>
         </div>
       </div>
     </footer>

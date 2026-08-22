@@ -2,6 +2,7 @@ import { EditorialHeading } from "@/components/primitives/EditorialHeading";
 import { ExperimentCard } from "@/components/primitives/ExperimentCard";
 import { Reveal } from "@/components/primitives/Reveal";
 import { SectionLabel } from "@/components/primitives/SectionLabel";
+import { DevProcessJoke } from "@/components/sections/Lab/DevProcessJoke";
 import { labEntries } from "@/content/lab";
 
 export function LabPlaceholder() {
@@ -37,6 +38,10 @@ export function LabPlaceholder() {
           </div>
         </Reveal>
       )}
+
+      <Reveal delay={0.15} className="mt-16 max-w-xl">
+        <DevProcessJoke />
+      </Reveal>
     </section>
   );
 }

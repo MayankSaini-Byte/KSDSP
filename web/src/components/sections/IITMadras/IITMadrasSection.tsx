@@ -2,6 +2,7 @@ import { EditorialHeading } from "@/components/primitives/EditorialHeading";
 import { Reveal } from "@/components/primitives/Reveal";
 import { SectionLabel } from "@/components/primitives/SectionLabel";
 import { LearningArc } from "@/components/sections/IITMadras/LearningArc";
+import { StudentToTA } from "@/components/sections/IITMadras/StudentToTA";
 import { iitMadras } from "@/content/education";
 import { experience } from "@/content/experience";
 
@@ -60,6 +61,10 @@ export function IITMadrasSection() {
             </div>
           </Reveal>
         </div>
+
+        <Reveal delay={0.1} className="mt-16 max-w-2xl">
+          <StudentToTA />
+        </Reveal>
       </div>
     </section>
   );

@@ -8,6 +8,15 @@ import { useReducedMotion } from "@/lib/useReducedMotion";
 /** Elements that should make the ball "wind up" (grow + halo). */
 const INTERACTIVE = 'a, button, [role="button"], summary, label, select, input, textarea, [data-cursor="grab"]';
 
+const BALL_SIZE = 20;
+/**
+ * The ball's centre sits down-and-right of the true pointer, the way an arrow
+ * cursor's body hangs off its tip. Without this the ball covers exactly the
+ * word or control you are pointing at — which matters here, because several
+ * of the page's jokes only reveal themselves on hover.
+ */
+const BALL_CENTER = 12;
+
 /** Shouted on click. Cricket scoring, so: mostly runs, occasionally a wicket. */
 const SHOUTS = ["FOUR!", "SIX!", "SHOT!", "RUN!", "HOWZAT!"] as const;
 
@@ -136,8 +145,13 @@ export function CricketBallCursor() {
         transition={{ duration: 0.2 }}
         className="absolute top-0 left-0"
       >
-        <div className="-translate-x-1/2 -translate-y-1/2 rounded-full bg-ball/20 blur-[6px] transition-[width,height] duration-200"
-          style={{ width: hot ? 34 : 22, height: hot ? 34 : 22 }}
+        <div
+          className="rounded-full bg-ball/20 blur-[6px] transition-[width,height,transform] duration-200"
+          style={{
+            width: hot ? 34 : 22,
+            height: hot ? 34 : 22,
+            transform: `translate(${BALL_CENTER - (hot ? 34 : 22) / 2}px, ${BALL_CENTER - (hot ? 34 : 22) / 2}px)`,
+          }}
         />
       </motion.div>
 
@@ -148,27 +162,30 @@ export function CricketBallCursor() {
         transition={{ duration: 0.15 }}
         className="absolute top-0 left-0"
       >
-        <motion.div
-          animate={{ scale: hot ? 1.45 : 1 }}
-          transition={{ type: "spring", stiffness: 400, damping: 22 }}
-          className="-translate-x-1/2 -translate-y-1/2"
-        >
-          {/* Fielding ring: only appears over things you can actually hit. */}
-          <AnimatePresence>
-            {hot && (
-              <motion.span
-                initial={{ opacity: 0, scale: 0.4 }}
-                animate={{ opacity: 1, scale: 1 }}
-                exit={{ opacity: 0, scale: 0.4 }}
-                transition={{ type: "spring", stiffness: 400, damping: 20 }}
-                className="absolute top-1/2 left-1/2 h-11 w-11 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-ball/50"
-              />
-            )}
-          </AnimatePresence>
-          <motion.div style={{ rotate: spinSpring }} className="drop-shadow-[0_2px_4px_rgba(0,0,0,0.25)]">
-            <Ball size={20} />
+        {/* Plain wrapper carries the hotspot offset so Framer keeps sole
+            ownership of the transform on the scaling element below it. */}
+        <div style={{ transform: `translate(${BALL_CENTER - BALL_SIZE / 2}px, ${BALL_CENTER - BALL_SIZE / 2}px)` }}>
+          <motion.div
+            animate={{ scale: hot ? 1.45 : 1 }}
+            transition={{ type: "spring", stiffness: 400, damping: 22 }}
+          >
+            {/* Fielding ring: only appears over things you can actually hit. */}
+            <AnimatePresence>
+              {hot && (
+                <motion.span
+                  initial={{ opacity: 0, scale: 0.4 }}
+                  animate={{ opacity: 1, scale: 1 }}
+                  exit={{ opacity: 0, scale: 0.4 }}
+                  transition={{ type: "spring", stiffness: 400, damping: 20 }}
+                  className="absolute top-1/2 left-1/2 h-11 w-11 -translate-x-1/2 -translate-y-1/2 rounded-full border border-dashed border-ball/50"
+                />
+              )}
+            </AnimatePresence>
+            <motion.div style={{ rotate: spinSpring }} className="drop-shadow-[0_2px_4px_rgba(0,0,0,0.25)]">
+              <Ball size={BALL_SIZE} />
+            </motion.div>
           </motion.div>
-        </motion.div>
+        </div>
       </motion.div>
 
       {/* Click = contact off the middle of the bat. */}
