@@ -39,11 +39,15 @@ export interface Certification {
   issuer: string;
 }
 
-export type SkillBucket = "comfortable" | "built-with" | "exploring";
+export interface SkillCategory {
+  title: string;
+  tagline: string;
+  skills: string[];
+}
 
-export interface Skill {
-  name: string;
-  bucket: SkillBucket;
+export interface WorkingTrait {
+  label: string;
+  body: string;
 }
 
 export type LabStatus =
@@ -57,4 +61,5 @@ export interface LabEntry {
   title: string;
   status: LabStatus;
   note: string;
+  href?: string;
 }

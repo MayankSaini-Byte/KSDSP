@@ -1,5 +1,16 @@
 import type { LabEntry } from "@/types/content";
 
-// Intentionally empty — ship as an honest "more coming soon" placeholder
-// (per doc §27) until Kshitij hands over real notebooks/experiments.
-export const labEntries: LabEntry[] = [];
+export const labEntries: LabEntry[] = [
+  {
+    title: "QueryCanvas",
+    status: "SHIPPED",
+    note: "An interactive SQL visualizer — step through queries and watch rows highlight, filter, sort, group, and join in real time.",
+    href: "https://github.com/22f1001418/QueryCanvas",
+  },
+  {
+    title: "NumPy Visualizer",
+    status: "SHIPPED",
+    note: "A cinematic, animation-first tool for visualizing NumPy operations — built to make broadcasting and array mechanics click.",
+    href: "https://github.com/22f1001418/Numpy-Visualizer",
+  },
+];

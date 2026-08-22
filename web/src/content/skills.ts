@@ -1,15 +1,145 @@
-import type { Skill } from "@/types/content";
+import type { SkillCategory, WorkingTrait } from "@/types/content";
 
-// Only entries directly evidenced by the resume are seeded so far:
-// - Celery/Redis/Vue.js are Kshitij's own self-reported "Top Skills" on LinkedIn.
-// - PostgreSQL/Power BI come from the School ERP role's real deliverables.
-// The rest of this list (ML/data-science stack, "currently exploring") needs
-// Kshitij's direct confirmation before Phase 6 ships — do not expand this
-// list by inference alone.
-export const skills: Skill[] = [
-  { name: "Celery", bucket: "comfortable" },
-  { name: "Redis", bucket: "comfortable" },
-  { name: "Vue.js", bucket: "comfortable" },
-  { name: "PostgreSQL", bucket: "built-with" },
-  { name: "Power BI", bucket: "built-with" },
+export const skillCategories: SkillCategory[] = [
+  {
+    title: "Engineering",
+    tagline: "An electrical engineer who grew into building with software, data and AI",
+    skills: [
+      "Electrical Engineering",
+      "Systems thinking",
+      "Mathematical modelling",
+      "Data & signal analysis",
+      "Programming",
+      "Software engineering",
+      "Cloud & infrastructure",
+      "Automation",
+    ],
+  },
+  {
+    title: "Data & Analytics",
+    tagline: "Finding the story in the numbers",
+    skills: [
+      "Data analysis",
+      "Statistical thinking",
+      "Data visualization",
+      "SQL",
+      "Python",
+      "Pandas",
+      "NumPy",
+      "SciPy",
+      "Power BI",
+    ],
+  },
+  {
+    title: "Machine Learning & AI",
+    tagline: "Turning patterns into models",
+    skills: [
+      "Machine learning",
+      "Feature engineering",
+      "Model evaluation",
+      "Deep learning",
+      "NLP",
+      "Computer vision",
+      "Transformers",
+      "Generative AI",
+      "Scikit-learn",
+      "TensorFlow",
+      "PyTorch",
+      "Keras",
+    ],
+  },
+  {
+    title: "ML Engineering & MLOps",
+    tagline: "Taking models beyond the notebook",
+    skills: [
+      "MLOps",
+      "Reproducible workflows",
+      "Experiment tracking",
+      "Feature stores",
+      "Data versioning",
+      "Model validation",
+      "CI/CD",
+      "MLflow",
+      "DVC",
+      "Feast",
+      "GitHub Actions",
+    ],
+  },
+  {
+    title: "Software & Cloud Engineering",
+    tagline: "Building the systems around the models",
+    skills: [
+      "Backend development",
+      "REST APIs",
+      "Flask",
+      "PostgreSQL",
+      "Redis",
+      "Celery",
+      "Docker",
+      "Git",
+      "Google Cloud",
+      "Cloud Run",
+      "Cloud SQL",
+      "Cloud Storage",
+      "Vertex AI",
+      "Kubernetes",
+    ],
+  },
+  {
+    title: "Teaching & Communication",
+    tagline: "Making complicated things understandable",
+    skills: [
+      "Teaching",
+      "Mentoring",
+      "Technical communication",
+      "Content design",
+      "Curriculum development",
+      "Assignment design",
+      "Presentations",
+      "Learner support",
+    ],
+  },
+  {
+    title: "People & Leadership",
+    tagline: "Working well with people matters as much as working well with technology",
+    skills: [
+      "Teamwork",
+      "Collaboration",
+      "Leadership",
+      "Ownership",
+      "Organization",
+      "Patience",
+      "Adaptability",
+      "Problem solving",
+      "Stakeholder communication",
+      "Financial awareness & management",
+    ],
+  },
+];
+
+export const workingTraits: WorkingTrait[] = [
+  {
+    label: "Curious",
+    body: "I like understanding the why, not just following instructions.",
+  },
+  {
+    label: "Hands-on",
+    body: "I learn by building, experimenting, breaking things, and fixing them.",
+  },
+  {
+    label: "Patient",
+    body: "Complex problems rarely get solved in one attempt.",
+  },
+  {
+    label: "Organized",
+    body: "I like turning messy problems into structured, actionable work.",
+  },
+  {
+    label: "People-first",
+    body: "Whether teaching, collaborating, or building something for others, I care about whether the other person actually understands and benefits from it.",
+  },
+  {
+    label: "Always improving",
+    body: "I'm comfortable saying \"I don't know yet\" as long as the next step is figuring it out.",
+  },
 ];

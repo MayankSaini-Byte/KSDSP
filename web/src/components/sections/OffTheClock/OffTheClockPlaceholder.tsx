@@ -1,6 +1,7 @@
 import { EditorialHeading } from "@/components/primitives/EditorialHeading";
 import { Reveal } from "@/components/primitives/Reveal";
 import { SectionLabel } from "@/components/primitives/SectionLabel";
+import { ScrapbookMarquee } from "@/components/sections/OffTheClock/ScrapbookMarquee";
 
 export function OffTheClockPlaceholder() {
   return (
@@ -17,20 +18,8 @@ export function OffTheClockPlaceholder() {
         </p>
       </Reveal>
 
-      <Reveal delay={0.1} className="flex justify-center">
-        <div className="relative w-full max-w-md -rotate-2 rounded-lg border border-dashed border-ink/20 bg-cream p-10 text-center shadow-sm">
-          <span
-            aria-hidden="true"
-            className="absolute -top-3 left-1/2 h-6 w-16 -translate-x-1/2 rotate-3 bg-energy/30"
-          />
-          <p className="mb-2 font-mono text-xs tracking-widest text-ink-muted uppercase">
-            Still blank
-          </p>
-          <p className="font-body text-ink-muted">
-            No photos or stories pinned here yet — this page isn&apos;t going to fake a life
-            outside of work. Check back once there&apos;s something real to pin.
-          </p>
-        </div>
+      <Reveal delay={0.1}>
+        <ScrapbookMarquee />
       </Reveal>
     </section>
   );
